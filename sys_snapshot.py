@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 try:
     import psutil
     HAS_PSUTIL = True
@@ -174,6 +176,7 @@ def render_text(snap):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="One-shot system snapshot")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--json", action="store_true", help="Emit JSON")
     p.add_argument("--save", default="", help="Save output to FILE")
     return p.parse_args(argv)
